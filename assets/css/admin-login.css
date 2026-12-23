@@ -1,0 +1,101 @@
+/* =========================================================
+   SWEET LISSA - HALAMAN LOGIN ADMIN (v3)
+   Dimuat SETELAH admin.css. Memakai variabel warna dari admin.css.
+   Kartu melayang di tengah + foto cookies melayang di sekelilingnya.
+   ========================================================= */
+
+body.login-page {
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    padding: 24px;
+    background: var(--cream);
+}
+
+.login-bg { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .6; }
+.blob-1 { width: 460px; height: 460px; background: #F6C98E; top: -140px; left: -120px; }
+.blob-2 { width: 420px; height: 420px; background: #F2B7AD; bottom: -150px; right: -100px; }
+.blob-3 { width: 320px; height: 320px; background: #CFE6DC; top: 38%; left: 58%; opacity: .5; }
+
+.float-photo {
+    position: absolute;
+    width: var(--s); height: var(--s);
+    object-fit: cover;
+    border-radius: 30px;
+    border: 5px solid #fff;
+    box-shadow: 0 22px 50px rgba(59,42,34,.18);
+    transform: rotate(var(--r));
+    animation: floaty 7s ease-in-out infinite;
+}
+.float-photo.p1 { --s: 200px; --r: -8deg; left: 8%;  top: 13%; }
+.float-photo.p2 { --s: 150px; --r: 6deg;  left: 16%; bottom: 11%; animation-delay: -2.5s; }
+.float-photo.p3 { --s: 210px; --r: 7deg;  right: 8%; top: 11%; animation-delay: -4s; }
+.float-photo.p4 { --s: 160px; --r: -6deg; right: 15%; bottom: 12%; animation-delay: -1s; }
+@keyframes floaty {
+    0%, 100% { transform: translateY(0) rotate(var(--r)); }
+    50%      { transform: translateY(-14px) rotate(var(--r)); }
+}
+
+.float-chip {
+    position: absolute;
+    background: #fff; color: var(--cocoa);
+    padding: 9px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 700;
+    box-shadow: 0 10px 26px rgba(59,42,34,.14);
+}
+.float-chip.c1 { left: 6%;  top: 46%; transform: rotate(-4deg); }
+.float-chip.c2 { right: 6%; top: 50%; transform: rotate(4deg); }
+
+.login-card {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 420px; margin: auto;
+    background: rgba(255,253,248,.92);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 32px;
+    padding: 40px 36px 30px;
+    box-shadow: 0 30px 70px rgba(59,42,34,.16);
+}
+.login-brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 24px; }
+.login-brand-name { font-family: 'Fredoka', sans-serif; font-size: 22px; font-weight: 700; color: var(--cocoa); }
+.login-card h1 { margin: 0 0 8px; text-align: center; font-size: 26px; line-height: 1.2; color: var(--cocoa); }
+.login-card .subtitle { margin: 0 0 26px; text-align: center; color: var(--cocoa-soft); font-size: 14.5px; }
+
+.field { position: relative; margin-bottom: 14px; }
+.field-icon {
+    position: absolute; left: 17px; top: 50%; transform: translateY(-50%);
+    width: 18px; height: 18px; color: var(--cocoa-soft); pointer-events: none;
+    fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.field input {
+    width: 100%; padding: 15px 48px 15px 47px;
+    border: 1.5px solid var(--line); border-radius: 16px;
+    font-size: 14.5px; font-family: inherit; color: var(--cocoa); background: #fff;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+.field input::placeholder { color: #B9A995; }
+.field input:focus { outline: none; border-color: var(--toffee); box-shadow: 0 0 0 4px rgba(217,139,63,.16); }
+.pw-toggle {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    display: flex; padding: 8px; border: none; border-radius: 10px;
+    background: none; color: var(--cocoa-soft); cursor: pointer;
+}
+.pw-toggle:hover { background: var(--cream); color: var(--cocoa); }
+.pw-toggle svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.login-btn {
+    width: 100%; margin-top: 10px; padding: 15px;
+    background: var(--toffee); color: #fff; border: none; border-radius: 999px;
+    font-size: 15.5px; font-weight: 700; font-family: 'Fredoka', sans-serif;
+    cursor: pointer; box-shadow: 0 10px 24px rgba(217,139,63,.35);
+    transition: background .15s ease, transform .15s ease;
+}
+.login-btn:hover { background: var(--toffee-dark); transform: translateY(-1px); }
+.login-btn:disabled { opacity: .7; cursor: wait; transform: none; }
+.login-foot { margin: 22px 0 0; text-align: center; font-size: 12.5px; color: var(--cocoa-soft); }
+
+@media (max-width: 1000px) { .float-photo, .float-chip { display: none; } }
+@media (prefers-reduced-motion: reduce) { .float-photo { animation: none; } }
