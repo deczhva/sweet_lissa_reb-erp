@@ -1,0 +1,148 @@
+SWEET LISSA — FINALISASI TAMPILAN & AUTO LOGIN PELANGGAN
+
+A. PILIH CARA MEMASANG (tidak perlu keduanya)
+
+A1. Jika sudah memakai ZIP revisi auto login sebelumnya (migrasi 5 sudah diimport):
+- Backup folder project dan database melalui phpMyAdmin > sweet_lissa > Export.
+- Ekstrak file PATCH. Copy SELURUH isi folder patch (file PHP dan folder sesuai
+  strukturnya) ke folder project yang saat ini digunakan di htdocs dan pilih
+  Replace untuk file yang sama. Jangan membuat folder patch di dalam project.
+- Patch TIDAK membawa config/site.php, config/database.php, foto, atau file
+  dump SQL lama, sehingga nomor WA dan pengaturan lokal tidak ditimpa.
+- Jika migrasi 6 belum pernah diimport: pada phpMyAdmin, pilih sweet_lissa > Import >
+  database/migrasi_6_ingat_perangkat.sql > Import. Jika sudah, tidak perlu import lagi.
+  Perapian tampilan tidak memerlukan migrasi database baru.
+- Jangan import dump SQL atau schema ulang ke database yang sudah berisi data.
+- Refresh browser. Keluar dan masuk kembali memakai PIN yang sudah dibuat,
+  centang Ingat Saya, agar mendapat kebijakan 90 hari.
+- Jika final export database diperlukan untuk tugas, Export database terkini
+  setelah pengujian ke database/sweet_lissa.sql (ganti salinannya setelah backup).
+
+A2. Jika belum pernah memakai revisi / fresh install (paket lengkap):
+- Backup folder dan database lama; salin folder sweet_lissa_reb-erp ke htdocs.
+  Pertahankan config/site.php dan config/database.php yang telah disesuaikan.
+- Untuk DB versi awal sebelum PIN yang sudah berisi data: import migrasi 5
+  kemudian migrasi 6 ke database sweet_lissa, bukan dump lengkap.
+- Untuk DB yang sudah memakai migrasi 5: import migrasi 6 saja.
+- Jika database masih kosong: buat sweet_lissa dan import file
+  database/sweet_lissa.sql dari paket lengkap. Sudah termasuk kedua migrasi.
+- Jalankan Apache dan MySQL, buka URL project seperti biasa.
+- Login admin memakai akun sebelumnya. Jangan membagikan data/backup publik.
+
+B. CARA MENCOBA
+- Pelanggan BARU: buka website, lihat Menu tanpa login; dari Pesan Sekarang
+  (PO harus buka) isi nama + nomor WA yang belum ada pada tabel customers.
+  Buat PIN 6 angka. Ingat Saya default tercentang.
+  Katalog terbuka, pilih produk dan checkout seperti sebelumnya.
+- Tutup browser lalu buka lagi dengan profil browser yang sama:
+  pelanggan dikenali (hingga 90 hari dari akses terakhir, jika Ingat Saya
+  dicentang dan cookie tidak dihapus).
+  Klik Pesanan Saya: terlihat Pesanan Aktif dan Riwayat.
+- Pelanggan LAMA di database sebelum revisi: buka menu admin > Akses Pelanggan,
+  cari nama/nomor pelanggan yang sesuai, buat kode setelah mengonfirmasi
+  permintaan dari nomor terdaftar. Kirim kode ke nomor WhatsApp terdaftar.
+  Pada sisi customer, buka Masuk > Aktivasi / Lupa PIN. Klik Minta Kode
+  via WhatsApp terlebih dahulu; setelah menerima kode, isi nomor WA terdaftar,
+  kode, dan PIN baru.
+  Setelah berhasil, data dan pesanan lama tetap terhubung. Tidak buat ID baru.
+  Kode hanya sekali pakai, berlaku 15 menit.
+- Keluar dari Profil untuk menguji login lagi. Coba nomor WA + PIN yang benar.
+  Coba juga browser incognito untuk memastikan riwayat tidak terbuka tanpa login.
+- Lupa PIN: lakukan langkah kode aktivasi yang sama. Token semua perangkat lama
+  akan dicabut setelah PIN berhasil direset.
+
+C. CHECKLIST REGRESI (uji di XAMPP sebelum presentasi)
+Klik dua kali UJI_SINTAKS.bat jika XAMPP ada di C:\xampp untuk cek sintaks PHP.
+Lulus cek sintaks bukan pengganti pengujian fungsi berikut.
+[ ] Beranda, Tentang Kami, Menu, Cara Pesan, FAQ, mobile navbar tetap tampil.
+[ ] Jika PO Tutup: Pesan Sekarang tidak aktif; Pesanan Saya tetap dapat dibuka.
+[ ] PO Buka: pelanggan baru membuat PIN lalu masuk katalog.
+[ ] Nomor yang sudah terdaftar tidak bisa didaftarkan ulang.
+[ ] PIN hanya terdiri dari 6 angka; konfirmasi berbeda ditolak dengan pesan khusus.
+[ ] Login benar berhasil, PIN salah ditolak, lima kesalahan mengunci 15 menit.
+[ ] Menu Masuk bisa dibuka dari Beranda tanpa memulai pemesanan.
+[ ] Tombol Minta Kode tersedia sebelum form, pesan WA tidak mengulang nomor.
+[ ] Admin dapat mencari akun berdasarkan nama, nomor (08 atau 62), dan ID.
+[ ] Refresh halaman hasil kode tidak menghasilkan kode baru.
+[ ] Jika Ingat Saya tidak dicentang, cookie mengikuti sesi browser (maksimum 12 jam).
+[ ] Browser ditutup/dibuka lagi - akun tetap dikenali bila Ingat Saya dicentang.
+[ ] Logout - akun tidak dikenali lagi di perangkat itu.
+[ ] Logout dari admin tidak otomatis menghapus keranjang pelanggan.
+[ ] Pelanggan A tidak dapat membuka link detail pesanan pelanggan B,
+    termasuk endpoint order-status.php?id=ID_PESANAN_B.
+[ ] Aktivasi pelanggan lama melalui kode admin mempertahankan ID & riwayat.
+[ ] Kode aktivasi kedaluwarsa atau sudah digunakan ditolak.
+[ ] Profil bisa edit nama; nomor WhatsApp hanya ditampilkan. Perubahan nomor belum didukung.
+[ ] Checkout: edit nama kembali ke checkout tanpa kehilangan produk.
+[ ] Alamat kosong saat Diantar: error tampil tetapi pilihan checkout tetap sama.
+[ ] Self Pickup & Diantar berjalan; alamat terakhir muncul saat Diantar.
+[ ] QRIS Sekarang: hitung mundur 30 menit, Saya sudah bayar -> Menunggu Verifikasi.
+[ ] QRIS Sekarang tanpa lapor bayar -> dibatalkan setelah batas waktu saat
+    sistem mengecek ulang status (sebagaimana aturan versi lama).
+[ ] QRIS nanti dan Tunai: tidak ada timer, order dapat dikonfirmasi admin.
+[ ] Admin tandai Lunas, konfirmasi, proses, siap, selesai -> status detail
+    dan daftar Pesanan Saya ikut berubah. Pesanan selesai muncul dalam Riwayat.
+[ ] Tombol batalkan hanya sesuai status yang sebelumnya diizinkan.
+[ ] Kuota berkurang saat pesan dibuat dan kembali ketika dibatalkan.
+[ ] Admin kelola kategori, produk, kuota PO, pesanan, dashboard, laporan tetap sama.
+[ ] Tampilan desktop & HP.
+
+D. BATASAN DAN CATATAN
+- Ini proyek simulasi. PIN menggantikan kebutuhan registrasi terpisah dan login
+  terus-menerus, tetapi bukan OTP atau bukti kepemilikan nomor WA pelanggan baru.
+- Jangan menyatakan OTP otomatis sudah tersedia. Kode aktivasi/reset dikirim
+  manual oleh admin ke nomor yang tersimpan di database.
+- Admin tidak dapat melihat PIN asli. Gunakan reset apabila lupa.
+- Gunakan nomor WA asli Sweet Lissa di config/site.php sebelum memakai fitur
+  chat bantuan. File QRIS asli juga masih perlu diisi jika belum tersedia.
+- HTTPS diperlukan untuk penggunaan publik. Jangan gunakan akun admin default
+  di produksi; pastikan file database/.htaccess bekerja di Apache.
+
+E. CATATAN TAMPILAN
+- Placeholder gambar QRIS diganti informasi kontak bila QRIS asli belum tersedia.
+  Pasang QRIS resmi Sweet Lissa di lokasi yang dikonfigurasi agar pelanggan bisa
+  memindai langsung. Patch tidak mengganti file QRIS dan konfigurasi milik Anda.
+- Deskripsi kosong dan foto yang belum tersedia tidak menampilkan placeholder.
+- Catatan teknis migrasi tetap tercatat di log server; dashboard hanya menampilkan
+  peringatan operasional jika ada masalah.
+
+F. VALIDASI AKUN
+- PIN terdiri dari tepat 6 angka. Tidak ada persyaratan pola tambahan.
+- Jika pesan "Layanan akun belum siap" muncul, periksa migrasi 5 dan 6.
+  Di phpMyAdmin, cek SHOW COLUMNS FROM customer_tokens LIKE 'remember_device';
+  Jika kolom belum ada, import migrasi 6. Periksa log Apache/PHP untuk error lain.
+
+G. PENGUJIAN SINGKAT DARI AWAL SAMPAI SELESAI
+1. Admin: buka Dashboard. Jika akses akun belum siap, jalankan migrasi yang
+   diminta pada peringatan. Pastikan kuota tersedia, lalu Buka PO.
+2. Pelanggan baru: Pesan Sekarang > Pelanggan Baru > nama, WhatsApp, PIN 6 angka,
+   ulangi PIN > Lanjut ke Katalog. Pelanggan lama: Masuk atau Aktivasi.
+3. Pilih jumlah produk > Lanjut ke Checkout. Pilih pengambilan dan pembayaran.
+4. QRIS sekarang: Buat Pesanan & Lanjut Bayar > bayar > Saya Sudah Bayar.
+   QRIS nanti/tunai: Buat Pesanan > tunggu konfirmasi. Cek Pesanan Saya.
+5. Admin: Pesanan > Lihat Detail; periksa alamat jika Diantar.
+   Untuk QRIS sekarang, setelah pelanggan melaporkan pembayaran, cek mutasi
+   lalu Tandai Lunas. Konfirmasi Pesanan > Tandai Siap.
+6. Serah terima: terima pembayaran nanti/tunai, Tandai Lunas, Tandai Selesai.
+7. Pelanggan: Pesanan Saya > Riwayat. Pesanan selesai tetap tersimpan.
+   Uji juga pembatalan pesanan yang belum dibayar dan batas QRIS 30 menit.
+PIN sederhana bukan berarti kombinasi umum aman. Untuk akun sungguhan gunakan
+PIN yang tidak mudah ditebak. Hash PIN dan pembatasan percobaan masih berlaku.
+
+H. SIMULASI SEDERHANA UNTUK PRESENTASI
+- Sebelum masuk, navbar hanya menampilkan menu umum dan satu tombol utama: Pesan Sekarang
+  ketika PO buka, atau Akses Akun ketika PO tutup. Pesanan Saya dan Profil hanya tampil setelah masuk.
+- Untuk demo pelanggan baru, buka Pesan Sekarang, isi nama, nomor WhatsApp yang
+  belum terdaftar, PIN 6 angka, ulangi PIN, lalu Lanjut ke Katalog.
+  Tidak perlu meminta kode admin untuk pelanggan baru.
+- Buat satu pesanan, selesaikan alurnya di admin, lalu buka Pesanan Saya > Riwayat.
+  Tutup browser dan buka lagi untuk memperlihatkan bahwa akun masih dikenali.
+- Aktivasi melalui admin hanya untuk pelanggan lama yang belum punya PIN
+  atau pelanggan yang lupa PIN; bukan langkah wajib setiap kali memesan.
+- Jika Dashboard menampilkan peringatan migrasi 6, jalankan migrasi yang sudah
+  tersedia. Tidak ada migrasi baru untuk perubahan navigasi ini.
+
+I. PERAPIAN TERAKHIR
+- Profil: nomor WhatsApp hanya ditampilkan; catatan menghubungi admin untuk mengganti nomor dihapus.
+- Detail pesanan: notifikasi pelaporan pembayaran hilang otomatis setelah status pembayaran/pesanan berubah.
+- Tidak ada migrasi database tambahan untuk kedua perbaikan ini.
